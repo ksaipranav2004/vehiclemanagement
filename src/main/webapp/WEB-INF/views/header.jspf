@@ -1,0 +1,38 @@
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="<c:url value='/vehicles/list'/>">
+            <span class="brand-icon" aria-hidden="true">V</span>
+            <span>Vehicle Management
+                <small><c:choose>
+                    <c:when test="${sessionScope.currentUser.admin}">Administrator portal</c:when>
+                    <c:when test="${not empty sessionScope.currentUser}">User portal</c:when>
+                    <c:otherwise>Vehicle records</c:otherwise>
+                </c:choose></small>
+            </span>
+        </a>
+        <nav aria-label="Main navigation">
+            <c:choose>
+                <c:when test="${not empty sessionScope.currentUser}">
+                    <a class="nav-link" href="<c:url value='/vehicles/list'/>"><c:choose><c:when test="${sessionScope.currentUser.admin}">All requests</c:when><c:otherwise>My requests</c:otherwise></c:choose></a>
+                    <c:choose>
+                        <c:when test="${sessionScope.currentUser.admin}">
+                            <a class="nav-link" href="<c:url value='/admin/users'/>">Users</a>
+                        </c:when>
+                        <c:otherwise>
+                            <a class="nav-link" href="<c:url value='/user/profile'/>">My profile</a>
+                            <a class="button primary" href="<c:url value='/vehicles/new'/>">+ Submit vehicle</a>
+                        </c:otherwise>
+                    </c:choose>
+                    <form class="logout-form" method="post" action="<c:url value='/logout'/>">
+                        <input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>">
+                        <button class="button logout" type="submit">Sign out</button>
+                    </form>
+                </c:when>
+                <c:otherwise>
+                    <a class="nav-link" href="<c:url value='/login'/>">Sign in</a>
+                    <a class="button primary" href="<c:url value='/register'/>">Register</a>
+                </c:otherwise>
+            </c:choose>
+        </nav>
+    </div>
+</header>
